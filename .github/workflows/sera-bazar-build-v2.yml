@@ -1,0 +1,76 @@
+name: Build Sera Bazar APK v2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Unzip project (exact v2 archive required)
+        run: |
+          # Phones rename duplicate downloads to "sera-bazar-project-v2 (1).zip" etc.
+          # Prefer the highest suffix of THIS version; never fall back to another version.
+          SELECTED=""
+          for z in "sera-bazar-project-v2 (3).zip" "sera-bazar-project-v2 (2).zip" "sera-bazar-project-v2 (1).zip" "sera-bazar-project-v2.zip"; do
+            if [ -f "$z" ]; then
+              SELECTED="$z"
+              break
+            fi
+          done
+          if [ -z "$SELECTED" ]; then
+            echo "::error::sera-bazar-project-v2.zip not found in repository root. Upload that exact file first."
+            ls -la
+            exit 1
+          fi
+          echo "Selected archive: $SELECTED"
+          unzip -o "$SELECTED"
+          ls -la
+
+      - name: Check google-services.json is included
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            echo "::error::app/google-services.json missing in the zip. Rebuild the zip with MD's Firebase file included."
+            exit 1
+          fi
+          echo "google-services.json found"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Prepare APK file
+        run: cp app/build/outputs/apk/debug/app-debug.apk sera-bazar.apk
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sera-bazar-apk
+          path: sera-bazar.apk
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.0
+          name: Sera Bazar v2.0.0
+          body: |
+            Sera Bazar v2.0.0 — সেরা বাজার অনলাইন শপ অ্যাপ।
+            নিচ থেকে sera-bazar.apk ডাউনলোড করে Android ফোনে install করুন।
+            v2: অনলাইন অর্ডার (Firebase)। অ্যাডমিন লগইন ইমেইল+পাসওয়ার্ড (অ্যাকাউন্ট ট্যাব > অ্যাডমিন প্যানেল)।
+          files: sera-bazar.apk
