@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sera Bazar — সেরা বাজার | অ্যাপ ডাউনলোড করুন</title>
+<meta name="description" content="সেরা বাজার অ্যাপ — সব ধরনের পণ্য, ঘরে বসে অর্ডার। ক্যাশ অন ডেলিভারি ও বিকাশ পেমেন্ট।">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(180deg, #e8f7ee 0%, #f7fbf8 320px, #ffffff 100%);
+    color: #17301f;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 28px 20px 40px; text-align: center; }
+
+  .logo {
+    width: 92px; height: 92px; margin: 6px auto 14px;
+    background: linear-gradient(145deg, #2fbf5a, #1d9e4b);
+    border-radius: 26px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 12px 28px rgba(29, 158, 75, .35);
+  }
+  h1 { font-size: 34px; line-height: 1.25; color: #12703a; }
+  h1 .bn { display: block; font-size: 26px; color: #1d9e4b; }
+  .tagline { margin-top: 8px; font-size: 18px; color: #3c5a46; }
+  .version {
+    display: inline-block; margin-top: 12px; padding: 3px 14px;
+    background: #dff3e6; color: #12703a; border-radius: 999px;
+    font-size: 14px; font-weight: 600;
+  }
+
+  .download-btn {
+    display: block; margin: 26px auto 8px; max-width: 420px;
+    background: linear-gradient(145deg, #2fbf5a, #1d9e4b);
+    color: #fff; text-decoration: none;
+    font-size: 23px; font-weight: 700;
+    padding: 17px 24px; border-radius: 18px;
+    box-shadow: 0 12px 26px rgba(29, 158, 75, .4);
+  }
+  .download-btn:active { transform: scale(.98); }
+  .download-note { font-size: 14px; color: #6b8574; }
+
+  /* CSS phone mockup */
+  .phone {
+    width: 240px; margin: 30px auto 6px;
+    background: #fff; border: 10px solid #1c2b21; border-radius: 38px;
+    overflow: hidden; box-shadow: 0 20px 44px rgba(20, 60, 35, .22);
+    text-align: left;
+  }
+  .phone .bar {
+    background: linear-gradient(145deg, #2fbf5a, #1d9e4b); color: #fff;
+    padding: 14px 16px 12px;
+  }
+  .phone .bar .name { font-weight: 700; font-size: 17px; }
+  .phone .bar .sub { font-size: 12px; opacity: .9; }
+  .phone .search {
+    margin: 12px; padding: 8px 12px; background: #eef6f0;
+    border-radius: 999px; font-size: 13px; color: #6b8574;
+  }
+  .phone .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 2px 12px 12px;
+  }
+  .phone .card {
+    background: #f7fbf8; border: 1px solid #e2f0e7; border-radius: 14px;
+    padding: 12px 8px; text-align: center; font-size: 13px;
+  }
+  .phone .card .emo { font-size: 30px; display: block; margin-bottom: 4px; }
+  .phone .nav {
+    display: flex; justify-content: space-around; padding: 10px 6px 14px;
+    border-top: 1px solid #e2f0e7; font-size: 12px; color: #6b8574;
+  }
+  .phone .nav .on { color: #1d9e4b; font-weight: 700; }
+
+  section { margin-top: 34px; text-align: left; }
+  section h2 {
+    font-size: 21px; color: #12703a; text-align: center; margin-bottom: 14px;
+  }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .feature {
+    background: #f2faf4; border: 1px solid #dff0e4; border-radius: 16px;
+    padding: 16px 12px; text-align: center;
+  }
+  .feature .emo { font-size: 30px; display: block; margin-bottom: 6px; }
+  .feature .t { font-weight: 700; font-size: 16px; }
+  .feature .d { font-size: 13.5px; color: #56705f; }
+
+  .steps { list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    background: #fbfdfb; border: 1px solid #e2f0e7; border-radius: 16px;
+    padding: 14px 16px 14px 58px; margin-bottom: 10px; position: relative;
+    font-size: 16px;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #1d9e4b; color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps b { color: #12703a; }
+
+  .bottom-btn { margin-top: 30px; }
+  footer {
+    margin-top: 36px; padding-top: 18px; border-top: 1px solid #e2f0e7;
+    font-size: 14px; color: #6b8574;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="logo">🛒</div>
+  <h1>Sera Bazar <span class="bn">সেরা বাজার</span></h1>
+  <p class="tagline">সব ধরনের পণ্য, ঘরে বসে অর্ডার করুন</p>
+  <span class="version">ভার্সন v2.0.0 · Android অ্যাপ</span>
+
+  <a class="download-btn" href="https://github.com/afjal2006/sera-bazar/releases/download/v2.0.0/sera-bazar.apk">⬇️ অ্যাপ ডাউনলোড করুন</a>
+  <p class="download-note">ফ্রি ডাউনলোড · Android ফোনের জন্য</p>
+
+  <div class="phone" aria-hidden="true">
+    <div class="bar">
+      <div class="name">🛒 Sera Bazar</div>
+      <div class="sub">সেরা বাজার — সব ধরনের পণ্য</div>
+    </div>
+    <div class="search">🔍 পণ্য খুঁজুন…</div>
+    <div class="grid">
+      <div class="card"><span class="emo">🍚</span>গ্রোসারি</div>
+      <div class="card"><span class="emo">👕</span>ফ্যাশন</div>
+      <div class="card"><span class="emo">📱</span>ইলেকট্রনিক্স</div>
+      <div class="card"><span class="emo">🏠</span>ঘরের জিনিস</div>
+    </div>
+    <div class="nav">
+      <span class="on">🏠 হোম</span><span>🛒 কার্ট</span><span>📦 অর্ডার</span><span>👤 অ্যাকাউন্ট</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>অ্যাপে যা যা পাবেন</h2>
+    <div class="features">
+      <div class="feature">
+        <span class="emo">🛍️</span>
+        <div class="t">সব ধরনের পণ্য</div>
+        <div class="d">গ্রোসারি, ফ্যাশন, ইলেকট্রনিক্সসহ নানা পণ্য এক অ্যাপেই</div>
+      </div>
+      <div class="feature">
+        <span class="emo">💵</span>
+        <div class="t">ক্যাশ অন ডেলিভারি</div>
+        <div class="d">পণ্য হাতে পেয়ে তারপর টাকা দিন</div>
+      </div>
+      <div class="feature">
+        <span class="emo">📲</span>
+        <div class="t">বিকাশ পেমেন্ট</div>
+        <div class="d">চাইলে বিকাশেও টাকা পাঠাতে পারবেন</div>
+      </div>
+      <div class="feature">
+        <span class="emo">✅</span>
+        <div class="t">সহজ অর্ডার</div>
+        <div class="d">কার্টে পণ্য নিন, নাম-ঠিকানা দিন, অর্ডার শেষ</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>কীভাবে ইনস্টল করবেন</h2>
+    <ol class="steps">
+      <li>উপরের সবুজ <b>ডাউনলোড</b> বাটনে চাপ দিন, অ্যাপটি ফোনে নামবে</li>
+      <li>ডাউনলোড শেষ হলে ফাইলটিতে চাপ দিয়ে <b>Install</b> করুন</li>
+      <li>ফোন অনুমতি চাইলে <b>Allow / Install anyway</b> চাপ দিন</li>
+      <li>অ্যাপ খুলে পছন্দের পণ্য অর্ডার করুন 🎉</li>
+    </ol>
+  </section>
+
+  <a class="download-btn bottom-btn" href="https://github.com/afjal2006/sera-bazar/releases/download/v2.0.0/sera-bazar.apk">⬇️ এখনই ডাউনলোড করুন</a>
+
+  <footer>
+    Sera Bazar — সেরা বাজার<br>
+    ভার্সন v2.0.0
+  </footer>
+
+</div>
+</body>
+</html>
